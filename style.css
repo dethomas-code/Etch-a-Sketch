@@ -6,12 +6,14 @@
 }
 
 .square {
-    width: calc(960px / 16);
-    height: calc(960px / 16);
     border: 1px solid #ccc;
     box-sizing: border-box;
 }
 
-.colored {
-    background-color: #3498db;
+.grid-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
 }
