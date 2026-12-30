@@ -11,3 +11,7 @@
     border: 1px solid #ccc;
     box-sizing: border-box;
 }
+
+.colored {
+    background-color: #3498db;
+}
