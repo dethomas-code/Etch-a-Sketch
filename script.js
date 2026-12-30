@@ -13,14 +13,30 @@ function createGrid(size) {
         const square = document.createElement('div');
         square.style.width = `${squareSize}px`;
         square.style.height = `${squareSize}px`;
+        square.style.opacity = 0;
         square.classList.add('square');
 
         square.addEventListener('mouseover', () => {
-            square.style.backgroundColor = 'black';
+            if (!square.dataset.colored) {
+                square.style.backgroundColor = randomColor();
+                square.dataset.colored = 'true';
+            }
+
+            const currentOpacity = parseFloat(square.style.opacity);
+            if (currentOpacity < 1) {
+                square.style.opacity = currentOpacity + 0.1;
+            }
         });
 
         container.appendChild(square);
     }
+}
+
+function randomColor() {
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+    return `rgb(${r}, ${g}, ${b})`;
 }
 
 button.addEventListener('click', () => {
